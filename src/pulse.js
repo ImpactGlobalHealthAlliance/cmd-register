@@ -14,7 +14,7 @@ const pzPick=(p,z)=>!z.n||(kHash(p.id+"|"+z.id)%10000)/10000<(z.frac||0);
 const pzAnswers=z=>S.v.filter(v=>v.pz&&v.pz.id===z.id);
 const pzAsked=(p,z)=>S.v.some(v=>v.p===p.id&&v.pz&&v.pz.id===z.id);
 /* The question for this visit, or null. */
-function pzFor(F,st,p){if(F.kind==="prom"||!st.care)return null;const z=pzNow();return z&&pzPick(p,z)&&!pzAsked(p,z)?z:null;}
+function pzFor(F,st,p){if(F.kind==="prom"||F.self||!st.care)return null;   /* build 0.59: never in a Leader Neighbor's own check */const z=pzNow();return z&&pzPick(p,z)&&!pzAsked(p,z)?z:null;}
 function pzCard(F,st,p,miss){const z=pzFor(F,st,p);if(!z)return "";const lab=t=>ptr(t)||t;
   return '<div class="card"><h3>A question from the project</h3><div class="q'+(miss(!F.pz)?" miss":"")+'"><label class="t">'+pT(z.q)+'</label><p class="small muted">Read the question and the answers aloud as they are written. Touch the answer the person gives. Do not suggest an answer.</p>'+
     seg("pz",z.opts.map((t,i)=>[String(i),lab(t)]).concat([["na",PZNA]]),F.pz)+"</div></div>";}

@@ -84,7 +84,8 @@ const cgmOf=t=>CGM().filter(g=>g.ln===t).sort((a,b)=>a.d<b.d?1:-1);
 function cgAtt(l){const M=CGM().filter(g=>g.ln===l.lnt&&(!l.since||g.d>=l.since));return[M.filter(g=>g.who.includes(l.id)).length,M.length];}
 /* Neighbor Group meetings: did this person come? Only meetings whose record lists names count. */
 function ngAtt(p){const h=IX.hh[p.hh],M=GM().filter(g=>g.ln===h.ln&&g.who&&(!p.reg||g.d>=p.reg));return[M.filter(g=>g.who.includes(p.name)).length,M.length];}
-function missedLesson(p){if(!(inCare(p)||atRisk(p))||!conGrp(p))return null;const h=IX.hh[p.hh],g=GM().find(g=>g.ln===h.ln&&g.m===CUR);return g&&g.who&&!g.who.includes(p.name)?g:null;}                       // group meetings held (a record with plan:true is a Trainer's choice of lesson, not a meeting)
+function missedLesson(p){if(!(inCare(p)||atRisk(p))||!conGrp(p)||isSelfP(p))return null;   // build 0.59: the Leader Neighbor is present at her own lesson
+  const h=IX.hh[p.hh],g=GM().find(g=>g.ln===h.ln&&g.m===CUR);return g&&g.who&&!g.who.includes(p.name)?g:null;}                       // group meetings held (a record with plan:true is a Trainer's choice of lesson, not a meeting)
 const lessonDefault=()=>((mIdx(TODAY)%12)+12)%12;
 function lessonNow(lnId){const g=S.gm.filter(g=>g.plan&&g.ln===lnId&&g.m===CUR).pop();return g&&LESSONS[g.lesson]?g.lesson:lessonDefault();}
 
@@ -383,5 +384,5 @@ function build(){
      S.gm.push({id:"cg_"+t.id+"_"+m+"_"+day,kind:"cg",ln:t.id,m,d,who:L.filter(()=>A()<.88).map(l=>l.id),of:L.length,refs:A()<.9?"y":"n",by:t.id});}}}
   index();conExample();phExample();msgExample();locExample();
   if(!GM().some(g=>g.ln==="l20"&&g.m===CUR)){index();const n=IX.lnH.l20.flatMap(h=>IX.hhP[h.id]).filter(p=>alive(p)&&(inCare(p)||atRisk(p))).length;S.gm.push({id:uid("g"),ln:"l20",m:CUR,d:addD(mStart(CUR),6),lesson:CUR,att:Math.max(2,n-2),cohort:n});}
-  index();exMeet();   // build 0.57: meeting places and screening sessions (meet.js). Last, so that the rest of the example data is unchanged
+  index();exMeet();exSelf();   // build 0.57: meeting places and screening sessions (meet.js). Last, so that the rest of the example data is unchanged
 }

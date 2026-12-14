@@ -28,6 +28,6 @@ cat <<'H'
 <main class="wrap" id="app"></main>
 <script>
 H
-cat src/data.js src/tr.js src/qivc.js src/ui.js src/modules.js src/map.js src/maparea.js src/bound.js src/census.js src/lm.js src/ng.js src/kpc.js src/kpcq.js src/consent.js src/phone.js src/msgs.js src/meet.js src/loc.js src/pulse.js src/live.js src/zscroll.js
+cat src/data.js src/tr.js src/qivc.js src/ui.js src/modules.js src/map.js src/maparea.js src/bound.js src/census.js src/lm.js src/ng.js src/kpc.js src/kpcq.js src/consent.js src/phone.js src/msgs.js src/meet.js src/self.js src/loc.js src/pulse.js src/live.js src/zscroll.js
 printf '</script>\n</body>\n</html>\n'
 } > index.html

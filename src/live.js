@@ -123,6 +123,7 @@ function vWorkersLive(){const g=r=>S.w.filter(w=>w.role===r&&w.active!==false),s
   o+=g("lnt").length?add("Add a Leader Neighbor","ln",sel("nw_ln_sup",g("lnt"),w=>"Care Group "+w.cg+" · "+w.name)):"<div class='card'><p class='muted'>Add a Trainer first. Each Leader Neighbor belongs to a Trainer's Care Group.</p></div>";
   const all=S.w.filter(w=>w.role!=="admin"&&w.active!==false);
   if(all.length)o+="<div class='card'><h3>Give a worker a new PIN, or remove a worker</h3><div class='row'>"+sel("pw_who",all,w=>ROLE[w.role]+" · "+w.name)+"<input id='pw_pin' placeholder='New PIN (6+ digits)' inputmode='numeric' style='width:170px'><button data-act='setpin'>Set PIN</button><button data-act='deactivate'>Remove</button></div><p class='small muted'>A removed worker can no longer sign in. Her households and records stay; give them to another Leader Neighbor before removing her.</p></div>";
+  o+=selfLinkCard(g("ln"));   // build 0.59: which person each Leader Neighbor is
   return o;}
 async function refreshWorkers(){const ws=await rpc("cmd_workers_list",{p_token:L.auth.token});if(Array.isArray(ws)){S.w.length=0;S.w.push(...ws);index();store();}}
 async function saveWorker(body,pin){try{const r=await rpc("cmd_save_worker",{p_token:L.auth.token,p_worker:body,p_pin:pin||""});L.msg=r&&r.ok?"Saved: "+r.worker.name+(r.worker.code?" (sign-in name "+r.worker.code+")":""):errText(r&&r.error||"server");await refreshWorkers();}

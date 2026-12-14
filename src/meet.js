@@ -132,7 +132,7 @@ const ssLast=ln=>ssOf(ln).filter(s=>s.st==="done").pop()||null;
 const ssPeople=ln=>(IX.lnH[ln]||[]).flatMap(h=>IX.hhP[h.id]||[]).filter(alive);
 const ssElig=ln=>ssPeople(ln).filter(p=>p.age>=35&&!p.dm.dx);
 const ssTodo=ln=>ssElig(ln).filter(p=>!fingers(p).length);
-const ssInv=ln=>ssTodo(ln).filter(conVis);   // those the Leader Neighbor invites: a person who declined home visits is not visited for this either, and is still tested if she comes
+const ssInv=ln=>{const me_=selfOf(ln);return ssTodo(ln).filter(p=>conVis(p)&&p!==me_);};   // build 0.59: the Leader Neighbor does not invite herself   // those the Leader Neighbor invites: a person who declined home visits is not visited for this either, and is still tested if she comes
 /* Priority (build 0.58). Everyone on the list is tested. A person is Priority with a raised diabetes risk score (the score that also decides
    monthly visits), or a parent, brother or sister with diabetes, or when a health worker once said that the sugar was high (the two census questions).
    Priority decides only the order of the lists and who is followed up first after a session. The reminder texts are the same for everyone. */
