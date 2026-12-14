@@ -36,7 +36,13 @@ A home visit register with built-in counselling pages for hypertension and diabe
 
 *Older builds.* A tablet still on build 0.56 or earlier shows a meeting place as a landmark named by its description and ignores sessions.
 
-Build 0.57. The app opens on a welcome screen with two choices:
+**New in build 0.58.** No SQL.
+
+*Priority at screening.* Testing stays universal. A person not yet tested carries the label **Priority** with a raised diabetes risk score (`riskHigh`, the score that also decides monthly visits), a parent, brother or sister with diabetes (`p.fam`), or when a health worker once said that the sugar was high (`p.prevSugar`); `ssPri()` in `src/meet.js`. Until this build the two census questions were recorded and used by no rule. The label decides order and follow-up only: Priority people come first in each part of a session's list (cohort, then invited neighbours), in People not yet tested, and on the Leader Neighbor's list of households to invite; the list of Neighbor Groups shows how many Priority people are left, with "Priority left: follow up" after a session whatever the number; the Leader Neighbor's card after a session names the Priority people to visit first; Reports show fingerstick coverage for Priority people and for all others. The reminder texts are the same for everyone. A person with no waist measurement and no answer to the two questions cannot be Priority.
+
+*Pregnancy.* Since build 0.48 a pregnancy recorded at the census or at a visit puts the household on the monthly list for a blood pressure check, until six weeks after the pregnancy ends. New: a card **Pregnancy** on the health record of every woman under 50 (Leader Neighbor, Trainer, Promoter), with **Record that she is pregnant**, for a pregnancy learned of outside a visit, and the rule stated on that card and under "Is she pregnant?" on the visit form. The end of a pregnancy is still recorded at a visit.
+
+Build 0.58. The app opens on a welcome screen with two choices:
 
 **New in build 0.42.2: more landmarks on the map.** No SQL. A map fetched from now on also shows pharmacies, fuel stations, police stations, bus and lorry stations, water points, community centres, football fields, hotels and guest houses, and supermarkets, where OpenStreetMap has them. A map saved earlier (and the built-in map) keeps its old landmarks until the Administrator fetches the area again. The screen Choose a new map area has a button that copies the lines to paste into overpass-turbo, and the Instructions (PDF) were updated.
 
