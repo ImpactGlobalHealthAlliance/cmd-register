@@ -16,7 +16,9 @@ A home visit register with built-in counselling pages for hypertension and diabe
 
 **New in build 0.55.** No SQL. On every map, Care Group and Neighbor Group areas are trimmed to the boundary of the project area once it is closed, so an area drawn around households near the edge no longer reaches outside it.
 
-Build 0.55. The app opens on a welcome screen with two choices:
+**New in build 0.56.** No SQL. Fingerstick blood sugar (the person's page and the Screening day list): ticking Fasting or Danger sign keeps the reading box where it was on the screen. On a phone the tick closed the keyboard and the page then moved, leaving the reading hidden under the tabs. The Save button now repeats what is being saved ("Save 7.4 mmol/L, fasting"), and Save with no reading, or one outside 1 to 40 mmol/L, says so (it did nothing, without a message).
+
+Build 0.56. The app opens on a welcome screen with two choices:
 
 **New in build 0.42.2: more landmarks on the map.** No SQL. A map fetched from now on also shows pharmacies, fuel stations, police stations, bus and lorry stations, water points, community centres, football fields, hotels and guest houses, and supermarkets, where OpenStreetMap has them. A map saved earlier (and the built-in map) keeps its old landmarks until the Administrator fetches the area again. The screen Choose a new map area has a button that copies the lines to paste into overpass-turbo, and the Instructions (PDF) were updated.
 
