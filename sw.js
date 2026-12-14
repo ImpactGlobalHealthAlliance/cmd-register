@@ -16,6 +16,10 @@ self.addEventListener("fetch", e => {
   const req = e.request;
   if (req.method !== "GET") return;
   const page = req.mode === "navigate" || req.url.endsWith("index.html");
+  // Other pages under this address (docs/ghana-workplan.html, docs/map-area-guide.html) are left to the browser,
+  // so they are never stored in place of the app's index.html.
+  const root = new URL("./", self.registration.scope).href, bare = req.url.split(/[?#]/)[0];
+  if (page && bare !== root && bare !== root + "index.html") return;
   if (page) {
     // Pages: try the network first so updates arrive, fall back to the stored copy when offline.
     e.respondWith(fetch(req).then(res => { const copy = res.clone(); caches.open(VERSION).then(c => c.put("index.html", copy)); return res; })

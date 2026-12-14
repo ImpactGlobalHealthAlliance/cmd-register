@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ghana CMD demonstration work plan</title>
+<meta name="claude:search" content="An interactive Gantt chart for an 18-month community hypertension and diabetes project in urban Ghana, February 2027 to July 2028. Bars are coloured by staff cadre and each row has an information button explaining the activity. Also called a project timeline, work plan or schedule.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fb,#070f26);--panel:light-dark(#fff,#0d1a3d);--ink:light-dark(#0f1a33,#e8ecf6);--mute:light-dark(#56607a,#9aa6c4);--line:light-dark(#dfe4ee,#1f2d55);--band:#0b1f4b;--acc:#e0115f;--lw:230px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.1;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+button{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:700px){:root{--lw:136px}.lab{font-size:12.5px!important;padding:4px 4px 4px 8px!important}.lab .ib{width:24px;height:24px}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--band);color:#fff;padding:34px 0 30px}
+header h1{font-size:clamp(28px,4.6vw,46px);font-weight:800;max-width:900px}
+header p{max-width:860px;margin:14px 0 0;color:#cfd7ee}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:22px}
+.facts div{background:#13295e;border-radius:10px;padding:12px 14px}
+.facts b{display:block;font:800 19px "Red Hat Display",sans-serif;color:#fff}
+.facts span{font-size:14px;color:#cfd7ee}
+.draft{font-size:13px;color:#9fb0dd;margin-top:16px}
+</style>
+<header><div class="wrap">
+<h1>Ghana hypertension and diabetes demonstration: work plan, February 2027 to July 2028</h1>
+<p>The Salvation Army and Impact Global Health Alliance (IGHA) will test CBIO+ (the census-based, impact-oriented approach with Care Groups) on high blood pressure and type 2 diabetes in one urban Accra catchment of about 4,550 people. A door-to-door census finds every adult aged 35 or older. Then volunteers measure blood pressure, counsel, and refer people to Salvation Army clinics, using a tablet app called the CMD Register (CMD stands for cardiometabolic disease). The plan below has five months of set-up, twelve months of field work and a final survey.</p>
+<div class="facts">
+<div><b>From 1 Feb 2027</b><span>earliest start, if funds and approvals are in place</span></div>
+<div><b>13 Mar – 17 Apr 2027</b><span>census, after Eid al-Fitr, with baseline survey</span></div>
+<div><b>Jul 2027 – Jun 2028</b><span>12 months of meetings, home visits and screening</span></div>
+<div><b>Jun – Jul 2028</b><span>endline survey and final report</span></div>
+</div>
+<p class="draft">Draft schedule for discussion, 14 December 2026. Islamic holiday dates are forecasts and depend on the moon sighting.</p>
+</div></header>
+
+<style>
+.how{padding:22px 0 6px}
+.how h2{font-size:24px;margin-bottom:8px}
+.how p{margin:0 0 10px;max-width:900px}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:4px 6px 4px 10px;font-size:14px;cursor:pointer;min-height:40px}
+.chip i{width:14px;height:14px;border-radius:4px;flex:none}
+.chip[aria-pressed=true]{outline:2px solid var(--acc);outline-offset:1px}
+.ib{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--mute);background:transparent;color:var(--mute);font:italic 700 14px Georgia,serif;cursor:pointer;flex:none;display:inline-grid;place-items:center;padding:0}
+.ib:hover,.ib:focus-visible{border-color:var(--acc);color:var(--acc)}
+.keys{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;color:var(--mute);margin:8px 0 0}
+.keys span{display:inline-flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:26px;height:12px;border-radius:3px}
+</style>
+<section class="how"><div class="wrap">
+<h2>How to read the chart</h2>
+<p>Each bar's colour shows the cadre whose time the activity mainly takes. Coloured dots after a row's name show other cadres involved. Tap <b>i</b> on any row for what happens, who does it, why it falls at that time, and the source. Tap a cadre below to highlight its rows; tap <b>i</b> beside a cadre to read what that role is.</p>
+<div class="legend" id="legend"></div>
+<div class="keys">
+<span><i class="sw" style="background:repeating-linear-gradient(135deg,#c9a227 0 4px,transparent 4px 8px);opacity:.6"></i>Ramadan (expected)</span>
+<span><i class="sw" style="background:#8892a8;opacity:.35"></i>Easter public holidays</span>
+<span><i class="sw" style="border:2px dashed var(--mute)"></i>Waiting for a decision</span>
+<span><svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 0 14 7 7 14 0 7Z" fill="var(--ink)"/></svg>Milestone</span>
+</div>
+</div></section>
+
+<style>
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 10px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel)}
+.seg button{border:0;background:transparent;padding:9px 14px;min-height:44px;cursor:pointer;font-weight:500}
+.seg button[aria-pressed=true]{background:var(--band);color:#fff}
+.ctl small{color:var(--mute);font-size:13px}
+.chart{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow-x:auto;position:relative;-webkit-overflow-scrolling:touch}
+.grid{position:relative}
+.ov{position:absolute;top:0;bottom:0;pointer-events:none}
+.ov div{position:absolute;top:0;bottom:0}
+.r{display:flex;position:relative;min-height:38px;border-bottom:1px solid var(--line)}
+.r.dim .bar,.r.dim .ms{opacity:.18}
+.lab{position:sticky;left:0;z-index:3;width:var(--lw);flex:none;background:var(--panel);display:flex;align-items:center;gap:6px;padding:5px 8px 5px 12px;font-size:13.5px;line-height:1.25;border-right:1px solid var(--line)}
+.lab .t{flex:1}
+.dots{display:inline-flex;gap:3px;margin-left:5px;vertical-align:middle}
+.dots i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.trk{position:relative;flex:none}
+.bar{position:absolute;top:9px;height:20px;border-radius:5px;z-index:2;font-size:11px;font-weight:700;line-height:20px;text-align:center;overflow:hidden;white-space:nowrap;cursor:pointer}
+.bar.p{outline:2px dashed var(--ink);outline-offset:1px}
+.ms{position:absolute;top:9px;width:20px;height:20px;z-index:2;cursor:pointer;margin-left:-10px}
+.ms svg{display:block}
+.msd{position:absolute;top:10px;font-size:11.5px;white-space:nowrap;z-index:2;color:var(--mute);pointer-events:none}
+.ph{background:var(--bg);font:700 14.5px "Red Hat Display",sans-serif;min-height:34px}
+.ph .lab{background:var(--bg);font:inherit}
+.hd{min-height:80px;position:relative}
+.hd .lab{font-size:12px;color:var(--mute)}
+.mo{position:absolute;top:0;bottom:0;font-size:11.5px;padding:4px 0 0 4px;color:var(--mute);border-left:1px solid var(--line);white-space:nowrap;overflow:hidden}
+.mo b{display:block;color:var(--ink);font-size:12px}
+.ctx{position:absolute;top:2px;font-size:10.5px;color:var(--mute);white-space:nowrap;z-index:1}
+</style>
+<section><div class="wrap">
+<div class="ctl">
+<div class="seg" role="group" aria-label="Time range">
+<button id="vAll" aria-pressed="true">Whole project</button>
+<button id="vSet" aria-pressed="false">Set-up close-up (Feb – Jul 2027)</button>
+</div>
+<small>Scroll sideways to see later months. Row names stay in place.</small>
+</div>
+<div class="chart" id="chart"><div class="grid" id="grid"></div></div>
+</div></section>
+
+<style>
+.notes{padding:30px 0 10px}
+.notes h2{font-size:24px;margin:0 0 10px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:22px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.card h3{font-size:18px;margin-bottom:8px}
+.card ul{margin:0;padding-left:18px}
+.card li{margin-bottom:8px}
+dl{margin:0}dt{font-weight:700}dd{margin:0 0 9px}
+footer{padding:20px 0 40px;font-size:13px;color:var(--mute)}
+</style>
+<section class="notes"><div class="wrap cols">
+<div class="card">
+<h3>Scheduling choices made here</h3>
+<ul>
+<li><b>Census after Eid.</b> Ramadan is expected from about 8 February to 8 or 9 March 2027, with Eid al-Fitr on 9 or 10 March. Nima and Mamobi are largely Muslim, and fasting residents are tired by day and unavailable around iftar (the sunset meal that breaks the fast). The census therefore starts on Saturday 13 March. February is used for approvals, hiring, buying equipment, community-entry meetings and recruiting enumerators, none of which needs door-to-door work.</li>
+<li><b>Kenya training does not hold up the census.</b> The study visit to KIKOP in Kenya falls in early March, while the census is not yet allowed to start. The Survey supervisor stays in Accra to walk the boundary and train the enumerators, so the census starts the day after the travellers return.</li>
+<li><b>Easter.</b> Good Friday to Easter Monday (26 to 29 March 2027) are public holidays, so census shifts pause.</li>
+<li><b>Field work starts in July 2027,</b> giving 12 monthly lessons (July 2027 to June 2028) within the 18 months, as the narrative sets out.</li>
+<li><b>Ramadan 2028</b> (expected about 28 January to 26 February) falls in the field year. Meetings and visits continue but avoid late afternoon; the mid-term review and the first screening mop-up are placed before it.</li>
+</ul>
+</div>
+<div class="card">
+<h3>Decisions still open</h3>
+<ul>
+<li><b>Screening days.</b> The Register is being changed so that Promoters test blood sugar at Neighbor Group meetings. Pace (two or three sessions a week per Promoter), the catch-up rule and reminder texts await Tom's decision. The chart assumes five months for the first round.</li>
+<li><b>Who travels to Kenya, and exact dates.</b> The narrative budgets two SA Ghana staff for 10 days; the chart assumes 28 February to 12 March 2027.</li>
+<li><b>Content of the baseline formative research</b> is not yet defined.</li>
+<li><b>Budget.</b> The narrative states US$50,000; the 24 November 2026 merged draft totals about US$51,000. Check against the current workbook.</li>
+<li><b>Alternative census start:</b> the last third of Ramadan (from about 27 February) with daytime weekend shifts only, if the team prefers an earlier census to waiting for Eid.</li>
+</ul>
+</div>
+<div class="card">
+<h3>Terms used</h3>
+<dl id="gloss"></dl>
+</div>
+</div></section>
+<footer><div class="wrap">Sources: project narrative (version 6), CMD Register build 0.56 and its planning decisions to 14 December 2026, the IGHA handover deck, and published Ramadan and Easter 2027–2028 forecasts. Dates marked as proposals are this chart's suggestions, not agreed plans. This page is kept in the cmd-register repository, so its link always shows the current version.</div></footer>
+
+<style>
+#dlg{position:fixed;inset:0;background:rgb(5 10 25/.55);display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
+#dlg.on{display:flex}
+.pan{background:var(--panel);color:var(--ink);max-width:640px;width:100%;max-height:88vh;overflow:auto;border-radius:14px;padding:20px 22px 22px;border-top:8px solid var(--c,#999)}
+.pan h3{font-size:22px;margin:2px 0 6px}
+.pan .meta{font-size:14px;color:var(--mute);margin-bottom:12px}
+.pan h4{font:700 15px "Red Hat Display",sans-serif;margin:14px 0 4px}
+.pan p{margin:0 0 6px}
+.pan .st{display:inline-block;font-size:12.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
+.x{float:right;border:0;background:var(--bg);border-radius:50%;width:40px;height:40px;font-size:22px;cursor:pointer}
+.who{display:flex;flex-wrap:wrap;gap:6px}
+.who span{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.who i{width:10px;height:10px;border-radius:3px}
+</style>
+<div id="dlg" role="dialog" aria-modal="true" aria-labelledby="dT"><div class="pan" id="pan"></div></div>
+
+<script>
+{
+const C={
+mgmt:{n:"SA Ghana and IGHA leadership",c:"#5b6478",k:"#fff",d:"Decision-makers who sign agreements, release funds and approve the budget: Salvation Army (SA) Ghana decides on the budget; IGHA (Impact Global Health Alliance) gives technical oversight. SAWSO (Salvation Army World Service Office) and a second SA donor fund most of the cost."},
+coord:{n:"Field coordinator and Administrator",c:"#7c4ddb",k:"#fff",d:"A part-time field coordinator runs the project day to day. The Administrator is the CMD Register role that sets up the map, settings, user accounts and Neighbor Groups; it may be the coordinator or another staff member."},
+sup:{n:"Survey supervisor",c:"#0c6f78",k:"#fff",d:"Supervises the 12 enumerators during the census and the two surveys, walks and marks the project boundary on the tablet, and checks the quality of interviews with the Register's per-enumerator reports. Best if independent of the volunteers."},
+enum:{n:"Enumerator pairs (12)",c:"#43c2cc",k:"#06232a",d:"Twelve paid survey workers in six pairs, paid per 3-hour shift. They do the door-to-door census (registering households and measuring adults aged 35 or older) and the baseline and endline KPC surveys. Their tablets later go to the Leader Neighbor Trainers."},
+cho:{n:"CHO / Promoters (2)",c:"#e0115f",k:"#fff",d:"Two nurses (Community Health Officers, government or Salvation Army staff, salaries paid in kind). They train and supervise the Trainers, confirm raised blood pressure readings, do all finger-prick blood sugar tests (lay volunteers may not draw blood under Ghanaian rules), and manage referrals with the Salvation Army clinics."},
+lnt:{n:"Leader Neighbor Trainers (7)",c:"#f28c28",k:"#2a1300",d:"Seven stipended community workers at the level of Ghana's Community Health Volunteers. Each leads one Care Group of about seven Leader Neighbors: teaching the month's lesson to them twice a month and coaching them on home visits in between. Each carries a portable internet router so the Leader Neighbors' tablets can sync."},
+ln:{n:"Leader Neighbors (48)",c:"#2e9e4f",k:"#fff",d:"Forty-eight volunteers with a modest stipend and a tablet, each chosen from the adults aged 35 or older in her own area. Each serves a Neighbor Group of about 26 households: about 11 or 12 with a person who has, or is at risk of, high blood pressure or diabetes (visited monthly) and about 15 others (re-screened about three times a year). Each works six hours a week or less."},
+clinic:{n:"SA clinic staff",c:"#1f5fd1",k:"#fff",d:"Clinicians at the Salvation Army health facilities. They confirm diagnoses, start and adjust treatment under the National Health Insurance Scheme (NHIS), and record treatments and results in the CMD Register, where they can also see each patient's Leader Neighbor and Trainer."},
+kikop:{n:"KIKOP (Kenya)",c:"#b8860b",k:"#1d1400",d:"A Kenyan partner that has run CBIO+ for maternal and child health since 2018. It hosts the study visit for SA Ghana staff and gives mentoring and training videos in kind."},
+trans:{n:"Translator",c:"#6f8a1f",k:"#fff",d:"A CMD Register role that reviews and corrects the counselling pages in Twi, Ga, Ewe and Hausa. Twi and Hausa have machine drafts marked as not yet reviewed; Ewe and Ga come from SA Ghana staff."}
+};
+const ST={narr:"In the project narrative",dec:"Decided in project planning",prop:"Proposed in this chart",pend:"Waiting for a decision"};
+const G=[
+["CBIO+","Census-Based, Impact-Oriented approach with Care Groups: a census of every household, regular home visits, and volunteers organised in Care Groups."],
+["Care Group","About seven Leader Neighbors who meet their Trainer twice a month to learn the next lesson and review referrals."],
+["Neighbor Group","The roughly 26 households one Leader Neighbor serves; its patients meet her once a month for a group lesson."],
+["Care Group area","The Neighbor Groups served by one Trainer, drawn on the Register's map."],
+["KPC survey","Knowledge, Practice and Coverage survey: a household sample survey (about 300 adults) at baseline and endline that measures behaviours, knowledge and blood pressure control."],
+["QIV checklist","Quality Improvement and Verification checklist: a supervisor's scored observation of a home visit or group session."],
+["ADRS","African Diabetes Risk Score: a short questionnaire with waist measurement that flags people likely to have diabetes."],
+["NHIS","National Health Insurance Scheme, which covers medicines for enrolled members at the clinics."],
+["HEARTS","The WHO's protocol package for managing high blood pressure in primary care."],
+["DHIMS2","Ghana's national health information system, built on the DHIS2 software; the project would send monthly totals only."],
+["KIKOP","The Kenyan CBIO+ partner organisation that hosts the study visit."]];
+
+// rows: [id, label, cadre, others, segs|ms date, status, info{w,o,y,n,s}]
+const P=(t)=>({ph:t});
+const R=[
+P("Approvals and preparation"),
+{l:"Funds, agreements and contracts",c:"mgmt",o:[],s:[["2027-02-01","2027-02-19"]],st:"prop",w:"Funding agreements between SAWSO, the second Salvation Army donor, SA Ghana and IGHA are signed and the first funds released. Staff contracts and volunteer agreements are drafted.",y:"Nothing paid can start until funds are released. The chart assumes this takes the first three weeks of February.",n:"The narrative's budget is US$50,000 over 18 months: US$45,000 from the Salvation Army and US$5,000 from IGHA (tablets and hosting the Kenya visit). The latest merged draft (24 November 2026) totals about US$51,000; check the current workbook.",src:"Narrative §6; budget drafts"},
+{l:"Hire part-time field coordinator",c:"mgmt",o:["coord"],s:[["2027-02-01","2027-02-19"]],st:"narr",w:"SA Ghana appoints the part-time field coordinator who will manage the project day to day.",y:"The coordinator leads most of the preparation that follows, so this comes first.",n:"",src:"Narrative §4.1"},
+{l:"District agreement, data protection, DHIMS2 reporting",c:"mgmt",o:["coord"],s:[["2027-02-08","2027-03-19"]],st:"prop",w:"A memorandum of understanding with the Ghana Health Service district; agreement with the District Health Information Officer on which monthly community totals go into DHIMS2 (never individual records); and a check that the consent approach meets Ghana's Data Protection Act, 2012 (Act 843).",y:"Real personal health data must not go into the Register until the data-protection terms are settled. The census starts on 13 March, so the district agreement should be signed by then; the reporting details can follow.",n:"The planned approach is recorded verbal consent, asked at the census and again at the first home visit, pending legal confirmation. Programmes in Ghana operate through existing licensing (Ghana Health Service, Health Facilities Regulatory Agency) rather than independent authority.",src:"Handover deck (set-up slide); Register consent decisions, 5 Dec 2026"},
+{l:"Buy equipment",c:"coord",o:[],s:[["2027-02-08","2027-03-05","census kit"],["2027-04-26","2027-05-28","volunteer kit"]],st:"prop",w:"First purchase (census kit): tablets with a GPS chip and data SIM cards for the enumerator pairs, automated blood pressure monitors, stadiometers (height measures), waist tapes and scales. Second purchase (volunteer kit): tablets for Leader Neighbors, portable routers for Trainers, extra BP monitors (one per four Leader Neighbors), glucometers, strips, lancets and sharps boxes, badges and T-shirts, and the Trainers' work kit.",y:"The census kit must be in hand and set up before enumerator training on 11 March. The volunteer kit is needed for training in May and June and for the screening days from July.",n:"The enumerators' tablets pass to the Trainers after the census and baseline survey; the endline survey will need tablets lent back or borrowed.",src:"Narrative §4.1, §4.3, §6; handover deck"},
+{l:"Prepare the CMD Register for real use",c:"coord",o:["mgmt"],s:[["2027-02-01","2027-03-10"]],st:"prop",w:"The Register's code and database move from personal accounts to IGHA accounts. The Administrator sets the programme start date, map area (Nima and Mamobi), units and settings (messages, pulse surveys, TB and HIV modules off), creates sign-ins for the Survey supervisor and enumerators, and removes the example data.",y:"The enumerators need working accounts on their tablets for training on 11 March.",n:"The CMD Register is a tablet app that works without a connection and syncs when it has one. It holds the census, map, home visits with counselling pages, referrals, attendance and reports for every role.",src:"Handover deck (assets slide); Register README"},
+{l:"Clinical review of thresholds and counselling pages",c:"clinic",o:["cho"],s:[["2027-02-15","2027-04-30"]],st:"dec",w:"Salvation Army clinicians check the Register's referral thresholds and draft rules (for example for warning signs that have passed, low blood sugar, and pregnant women), the counselling pages, and the group-lesson flipcharts, which are marked as drafts until reviewed.",y:"Referrals from the census begin in mid-March, so the blood pressure referral rules should be confirmed first; the counselling content must be final before volunteer training in June.",n:"Thresholds are to follow the WHO HEARTS and PEN protocols and the Ghana Standard Treatment Guidelines.",src:"Register decisions, Nov–Dec 2026; narrative §4.4"},
+{l:"Community-entry meetings",c:"coord",o:["mgmt"],s:[["2027-02-22","2027-03-12"]],st:"prop",w:"Meetings that introduce the project and the census to Salvation Army corps (congregation) officers, the assembly member, the local chief, and imams and other Muslim leaders.",y:"Endorsement by local leaders raises census participation. Holding the meetings in the weeks before the census lets announcements reach mosques and churches in time. Meetings should avoid the hour around iftar.",n:"The narrative has corps officers convene the opening meetings. Adding Muslim leaders is this chart's proposal, because the catchment is largely Muslim and coverage must be universal.",src:"Narrative §4.7"},
+{l:"Recruit 12 enumerators and the Survey supervisor",c:"coord",o:["sup"],s:[["2027-02-15","2027-03-05"]],st:"dec",w:"Hiring of the Survey supervisor and 12 enumerators who will work in pairs, paid per 3-hour shift.",y:"They must be hired before their training on 11 and 12 March.",n:"Local enumerators know which compounds empty out during the day. Pairs are safer for evening work.",src:"Census staffing decisions, Nov 2026"},
+{l:"Review counselling pages in four languages",c:"trans",o:[],s:[["2027-03-01","2027-06-18"]],st:"dec",w:"The Translator corrects the Twi, Ga, Ewe and Hausa versions of the counselling pages and small actions, in the Register or in the translation spreadsheet.",y:"Translations should be final before Leader Neighbor training starts on 7 June.",n:"The narrative budgets the adaptation into Twi and harmonising it with material used in the clinics.",src:"Narrative §4.4; Register builds 0.41 and 0.42"},
+P("Study visit to Kenya"),
+{l:"Care Group training at KIKOP, Kenya",c:"kikop",o:["cho","coord"],s:[["2027-02-28","2027-03-12"]],st:"prop",w:"A 10-day study visit (plus travel) in which KIKOP shows SA Ghana staff how Care Groups, supervision and community data work in practice, covering the parts of CBIO+ that the CMD Register does not guide.",y:"Placed in early March, as planned. The census cannot start until after Eid, so the trip costs no census time. The Survey supervisor should not be among the travellers, since she walks the boundary and trains the enumerators in these weeks.",n:"The narrative budgets two SA Ghana staff; IGHA pays in-country hosting and the Salvation Army pays flights. Who travels and the exact dates are still to be agreed. Ghana's Independence Day (6 March) falls during the visit.",src:"Narrative §6; Tom Davis (December 2026)"},
+{l:"KIKOP remote mentoring",c:"kikop",o:[],s:[["2027-03-15","2028-06-30"]],st:"narr",w:"Ongoing technical advice, mentoring and training videos from KIKOP, given in kind.",y:"Runs through set-up and the field year.",n:"",src:"Narrative §6"},
+P("Census and baseline survey"),
+{l:"Walk and mark the project boundary",c:"sup",o:[],s:[["2027-03-01","2027-03-12"]],st:"dec",w:"The Survey supervisor walks the edge of the project area with a tablet, marking points that the Register joins into a boundary on the map.",y:"With the boundary in place before the census, the Register warns an enumerator pair when a household falls outside the area. Walking the boundary needs no door-knocking, so it can be done during Ramadan.",n:"",src:"Register build 0.39"},
+{l:"Enumerator training: app lessons, then 2 days",c:"enum",o:["sup"],s:[["2027-03-01","2027-03-08","app"],["2027-03-11","2027-03-12","in person"]],st:"prop",w:"Enumerators work through the Enumerator lessons of the CMD Register training app, then spend two days with the Survey supervisor practising the census screens, consent script, measurements (blood pressure, waist, height) and the baseline survey, including a practice morning outside the project area.",y:"Placed straight after Eid (9 or 10 March) and before the census start. Friday 12 March should end before midday prayers.",n:"A second training day was added to the budget for the larger enumerator group.",src:"Census staffing decisions, Nov 2026; training app tracks"},
+{l:"Door-to-door census",c:"enum",o:["sup"],s:[["2027-03-13","2027-03-25"],["2027-03-30","2027-04-10"]],st:"prop",w:"Enumerator pairs visit every household (about 1,260) and register everyone. For each adult aged 35 or older they ask consent, measure blood pressure, waist and height, ask the diabetes risk questions, family history, stroke or heart attack history and pregnancy, and record a phone number with consent. Children are counted only. Each household gets a GPS point and appears as a coloured square on the Register's map.",y:"Starts after Eid al-Fitr so that fasting residents are not asked to give time during Ramadan. Pauses for Easter (Good Friday 26 March to Easter Monday 29 March). Twelve enumerators working shifts should finish in about four weeks.",n:"Shifts: Saturday (main day), Sunday afternoon, and two or three weekday late afternoons until dusk; no work at Friday midday prayers. Raised readings go to the Promoters for a re-check; very high readings or warning signs are referred at once.",src:"Narrative §1, §4.2; census decisions, 25 Nov 2026"},
+{l:"Baseline KPC survey (about 300 adults)",c:"enum",o:["sup"],s:[["2027-03-13","2027-03-25"],["2027-03-30","2027-04-10"]],st:"dec",w:"A Knowledge, Practice and Coverage survey of about 300 adults aged 35 to 79, chosen by systematic sampling as the census proceeds. The Register opens the survey after a sampled census record is saved. Each interview takes 40 minutes or less.",y:"Running it with the census avoids a second round of visits and gives the baseline for the narrative's targets.",n:"No blood sugar test in the survey: measured blood sugar comes from the screening days. People who chose 'census only' are not sampled.",src:"Register KPC decisions, 28 Nov 2026"},
+{l:"Call-backs for absent adults 35+",c:"enum",o:[],s:[["2027-04-05","2027-04-17"]],st:"dec",w:"One return visit to each adult aged 35 or older who was away at the census visit.",y:"Comes at the end of the census. Anyone still missed is left to the Leader Neighbor once groups start.",n:"",src:"Census decisions, 25 Nov 2026"},
+{l:"Census supervision and data checks",c:"sup",o:[],s:[["2027-03-13","2027-04-17"]],st:"dec",w:"Daily checks of completed records, the list of households outside the boundary, and the per-enumerator survey report (forms filled, interview times, answers ticked too quickly).",y:"Runs for as long as the census and call-backs.",n:"",src:"Register builds 0.33, 0.34, 0.39"},
+{l:"Census complete",ms:"2027-04-17",c:"sup",o:[],st:"prop",w:"All households registered and call-backs done.",y:"",n:"",src:""},
+{l:"Promoters re-check raised census readings",c:"cho",o:["clinic"],s:[["2027-03-15","2027-05-14"]],st:"dec",w:"The two Promoters re-measure people whose census blood pressure was raised. A first reading of 160/100 or more in someone not yet diagnosed is re-checked within 7 days. People still raised are referred to the clinic at a pace it can absorb.",y:"Starts as soon as the first census readings come in, rather than waiting for the Leader Neighbors to start in July.",n:"Referred at once: very high readings (about 180/110 or more), any warning sign (severe headache, chest pain, breathlessness, vision or nerve changes) and any raised reading in a pregnant woman.",src:"Narrative §4.2; Register decisions, 25 and 29 Nov 2026"},
+{l:"Baseline analysis and formative research",c:"coord",o:["mgmt"],s:[["2027-04-19","2027-05-28"]],st:"pend",w:"Analysis of the census and baseline survey, and short formative research on what helps and hinders people in taking medicine and changing diet and activity.",y:"Findings can shape the emphasis of training in May and June.",n:"The narrative names baseline formative research but not its method; a Barrier Analysis is one option.",src:"Narrative §6, §7"},
+P("Building the community structure"),
+{l:"Clinical refresher for Promoters",c:"cho",o:["clinic"],s:[["2027-04-19","2027-05-07"]],st:"prop",w:"Ghana clinicians and local experts brief the Promoters on the hypertension and diabetes protocols, finger-prick testing, infection control and sharps disposal, and the first response to an emergency or low blood sugar.",y:"Promoters teach the Trainers from 10 May and run screening days from July.",n:"",src:"Handover deck; flipchart role outline"},
+{l:"Form Neighbor Groups in the Register",c:"coord",o:[],s:[["2027-04-19","2027-04-30"]],st:"dec",w:"The Administrator uses the Register's map to divide the censused households into 48 Neighbor Groups balanced by the number of adults aged 35 or older, then fixes them.",y:"Needs the finished census.",n:"",src:"Register build 0.31"},
+{l:"Group them into 7 Care Group areas",c:"coord",o:["cho"],s:[["2027-04-26","2027-05-07"]],st:"dec",w:"Neighbor Groups are grouped into seven Care Group areas, one per Trainer, each with its own colour on the map, then fixed.",y:"Trainers need to know their areas before Leader Neighbors are chosen.",n:"",src:"Register build 0.31"},
+{l:"Choose 7 Leader Neighbor Trainers",c:"cho",o:["coord"],s:[["2027-04-12","2027-05-07"]],st:"prop",w:"The Promoters and coordinator select seven Trainers, partly through the Salvation Army corps, and assign one to each Care Group area.",y:"Selection can begin while the census closes, so the Trainers are ready to start their own training on 10 May.",n:"",src:"Narrative §4.1, §4.7"},
+{l:"Choose 48 Leader Neighbors",c:"cho",o:["lnt"],s:[["2027-05-10","2027-05-28"]],st:"prop",w:"One Leader Neighbor is chosen for each Neighbor Group from the adults aged 35 or older living in it, and entered in the Register.",y:"Needs the fixed Neighbor Groups. A male Leader Neighbor needs a female Leader Neighbor nearby, since women should measure women's waists; the project aims for a balance of women and men.",n:"Leader Neighbors need not have high blood pressure or diabetes themselves.",src:"Register decisions, 26 Nov 2026"},
+{l:"Agree referral pathway and clinic slots",c:"clinic",o:["cho","mgmt"],s:[["2027-05-03","2027-06-11"]],st:"narr",w:"The clinics and Promoters agree how many appointment slots for newly found patients the clinic can take each week, how referrals are recorded, and how the clinic marks a referred person as seen.",y:"The first monthly home visits in July will find many people whose blood pressure is still raised. Pacing protects the clinic.",n:"",src:"Narrative §4.2"},
+{l:"Set meeting places on the map",c:"lnt",o:["ln"],s:[["2027-06-14","2027-06-30"]],st:"pend",w:"Each Neighbor Group's meeting place and each Care Group's meeting place is marked on the Register's map, with the next meeting day and time.",y:"The screening days depend on knowing where and when each Neighbor Group meets.",n:"Planned Register feature (plan given 14 Dec 2026, not yet approved).",src:"Register chat, 14 Dec 2026"},
+P("Training"),
+{l:"Trainer training",c:"lnt",o:["cho"],s:[["2027-05-10","2027-06-04"]],st:"prop",w:"Promoters train the seven Trainers: introductory Lessons A and B, practice measuring blood pressure, waist and weight, use of the tablet, the Trainer track of the Register training app, and a skills check. The enumerators' tablets pass to the Trainers.",y:"Trainers must be ready to help train their Leader Neighbors from 7 June.",n:"",src:"Flipchart role outline; handover deck"},
+{l:"Leader Neighbor training",c:"ln",o:["lnt","cho"],s:[["2027-06-07","2027-06-30"]],st:"prop",w:"In their Care Groups, at corps halls, the Leader Neighbors learn Lessons A and B, measuring blood pressure and waist, the consent script, the home visit flow with counselling pages, referrals and when to sync. They also take the Leader Neighbor track of the training app.",y:"Finishes before the first monthly lesson in July.",n:"",src:"Narrative §4.1; Register training app"},
+{l:"Clinic staff orientation",c:"clinic",o:[],s:[["2027-06-07","2027-06-18"]],st:"prop",w:"Clinic staff take the Clinic Staff track of the training app: an overview of what the volunteers do, recording treatments and results, closing referrals, and the census map.",y:"Before field work starts.",n:"",src:"Register training app"},
+{l:"Ready to start field work",ms:"2027-06-30",c:"mgmt",o:[],st:"prop",w:"A go-live check: every volunteer trained and equipped, tablets synced, clinic slots agreed.",y:"",n:"",src:"Handover deck"},
+P("Field year: 12 monthly lessons"),
+{l:"Care Group meetings, twice a month",c:"lnt",o:["ln"],s:[["2027-07-01","2028-06-30"]],st:"narr",w:"Each Trainer meets her seven Leader Neighbors every two weeks to teach the next lesson and review every open referral (who went, the outcome, any barrier) until it is closed. Tablets sync through the Trainer's router at these meetings.",y:"The core of the Care Group cascade, all year.",n:"Leader Neighbors' tablets connect about twice a month, so the Register prompts a user to seek a connection when something urgent is unsent.",src:"Narrative §4.2; Register build 0.38"},
+{l:"Trainer coaching visits",c:"lnt",o:[],s:[["2027-07-01","2028-06-30"]],st:"narr",w:"In the weeks between Care Group meetings, each Trainer accompanies two to four Leader Neighbors on home visits and scores them with the QIV checklist.",y:"All year.",n:"",src:"Narrative §4.2"},
+{l:"Neighbor Group meetings (lesson of the month)",c:"ln",o:[],s:"NG",st:"dec",w:"In the first half of each month, each Leader Neighbor teaches the month's flipchart lesson to her 11 or 12 patients and family members. Attendance is recorded in the Register.",y:"The numbers on the bars are the lesson numbers, 1 to 12.",n:"Someone who misses the meeting moves up the home visit list, below the priority cases.",src:"Register decisions, 20 and 30 Nov 2026"},
+{l:"Home visits, by priority",c:"ln",o:[],s:"HV",st:"dec",w:"In the second half of each month, the Leader Neighbor visits the households on her Register list in order of priority: blood pressure, warning signs, medicines, counselling pages chosen by the answers, referral when needed. Pregnant women found at the census are on the list.",y:"Every month of the field year.",n:"",src:"Narrative §4.2, §4.4; Register"},
+{l:"Re-screening of other households (3 rounds)",c:"ln",o:[],s:[["2027-07-01","2027-10-31","1"],["2027-11-01","2028-02-29","2"],["2028-03-01","2028-06-30","3"]],st:"narr",w:"The Leader Neighbor visits the roughly 15 households in her group without a current patient about three times a year to re-measure blood pressure. Anyone newly raised joins the monthly list.",y:"Spread over the year in three four-month rounds.",n:"",src:"Narrative §4.2"},
+{l:"Paced referrals of newly found cases",c:"ln",o:["clinic","cho"],s:[["2027-07-01","2027-09-30"]],st:"narr",w:"People with raised census readings get a second reading at the Leader Neighbor's visit; those still raised are referred and booked into clinic slots. About a third of households are followed up each month.",y:"Spreads the new patients over the first three months so the clinic is not overwhelmed.",n:"",src:"Narrative §4.2"},
+{l:"Screening days, first round",c:"cho",o:["ln","lnt"],s:"SD",st:"pend",w:"Every adult aged 35 or older is to have a finger-prick blood sugar test. A Promoter comes to a Neighbor Group's monthly meeting, tests the members one at a time during the meeting, and tests other adults in the group's households, invited to come for the last half hour. Readings go into the Register's Screening day list.",y:"Screening can only be done at Neighbor Group meetings, which are held in the first half of each month. With 48 groups and two Promoters doing two or three sessions a week each, the first round takes about five months (July to November 2027).",n:"Under change in the Register now (build plan of 14 December 2026, not yet approved). Open decisions: pace, catch-up rule, reminder texts. People who miss their session are tested at the group's next meeting.",src:"Narrative §4.3; Register build 0.56 and plan of 14 Dec 2026"},
+{l:"Screening mop-up rounds",c:"cho",o:["ln"],s:[["2028-01-03","2028-01-21","1"],["2028-04-18","2028-05-05","2"]],st:"prop",w:"Short rounds for adults still untested, people who moved in, and people who turned 35.",y:"January 2028 is placed before Ramadan 2028; the second round follows Easter 2028.",n:"",src:"Screening calendar advice, Nov 2026"},
+{l:"Weekly fasting re-test mornings",c:"cho",o:[],s:[["2027-07-05","2028-06-30"]],st:"dec",w:"A person whose finger-prick reading was raised comes before eating to a weekly morning session at a corps hall or the clinic (or is visited at home). Anyone still raised is referred for a laboratory test that the project pays for.",y:"Starts with the screening days.",n:"A single reading does not diagnose diabetes. A very high reading with symptoms is referred the same day.",src:"Glucose re-test design, Nov 2026"},
+{l:"Promoter meets Trainers monthly",c:"cho",o:["lnt"],s:[["2027-07-01","2028-06-30"]],st:"narr",w:"Each month the Promoters meet the Trainers, review the Register reports and give supervision.",y:"All year.",n:"",src:"Narrative §4.2"},
+{l:"Clinic confirms, treats and records",c:"clinic",o:[],s:[["2027-03-15","2028-07-31"]],st:"narr",w:"The clinics confirm diagnoses, start and follow up treatment under NHIS, and record visits, treatments and results in the Register, which closes the referral.",y:"Starts with the first urgent referrals from the census.",n:"",src:"Narrative §4.3, §6"},
+{l:"Corps support groups, cooking and walking",c:"coord",o:["ln"],s:[["2027-09-01","2028-06-30"]],st:"narr",w:"Salvation Army corps host support groups for people with high blood pressure or diabetes, cooking demonstrations, salt-reduction commitments and walking groups, open to everyone.",y:"Begins once the first lessons on diet and activity have been taught.",n:"",src:"Narrative §4.7"},
+{l:"Volunteer recognition event",ms:"2027-12-11",c:"mgmt",o:["coord"],st:"prop",w:"A public recognition event (durbar) for volunteers, with their yearly gift.",y:"Mid-way through the field year.",n:"",src:"Narrative §4.1, §4.7"},
+{l:"Mid-term review",ms:"2028-01-14",c:"mgmt",o:["coord","cho"],st:"prop",w:"Review of the Register reports against the targets, with changes agreed for the second half.",y:"Six months into field work, before Ramadan 2028.",n:"",src:"Handover deck"},
+P("Endline and close-out"),
+{l:"Sustainability handover to corps",c:"mgmt",o:["coord"],s:[["2028-05-01","2028-07-31"]],st:"narr",w:"Agreements for corps to carry volunteer recognition and NHIS premium coverage after the demonstration ends.",y:"Before external funding stops.",n:"",src:"Narrative §4.7"},
+{l:"Endline KPC survey",c:"enum",o:["sup"],s:[["2028-06-19","2028-07-08"]],st:"prop",w:"The baseline survey repeated with a new sample of about 300 adults.",y:"Late in month 12 of field work, so that people treated from mid-2027 have had six to twelve months of treatment.",n:"",src:"Narrative §5, §7"},
+{l:"Analysis and final report",c:"coord",o:["mgmt"],s:[["2028-07-10","2028-07-30"]],st:"prop",w:"Endline analysis against the narrative's targets and the final report.",y:"Fits within month 18 (July 2028).",n:"",src:"Narrative §3, §7"},
+{l:"Project ends",ms:"2028-07-31",c:"mgmt",o:[],st:"narr",w:"End of the 18-month demonstration.",y:"",n:"",src:"Narrative §6"}
+];
+const CTX=[
+{a:"2027-02-08",b:"2027-03-09",t:"Ramadan",k:"ram"},
+{a:"2027-03-26",b:"2027-03-29",t:"Easter",k:"eas"},
+{a:"2028-01-28",b:"2028-02-26",t:"Ramadan",k:"ram"},
+{a:"2028-04-14",b:"2028-04-17",t:"Easter",k:"eas"}];
+const MK=[{d:"2027-03-09",t:"Eid al-Fitr 9 or 10 Mar"},{d:"2027-05-16",t:"Eid al-Adha (about 16 May)"}];
+
+const DAY=864e5,dt=s=>Date.parse(s+"T00:00:00Z");
+const MN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const fmt=s=>{const d=new Date(dt(s));return d.getUTCDate()+" "+MN[d.getUTCMonth()]+" "+d.getUTCFullYear()};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ymd=(y,m,d)=>new Date(Date.UTC(y,m,d)).toISOString().slice(0,10);
+const months=[];for(let i=0;i<12;i++){const y=2027+Math.floor((6+i)/12),m=(6+i)%12;months.push({y,m,i})}
+const gen={
+NG:months.map(o=>[ymd(o.y,o.m,1),ymd(o.y,o.m,15),String(o.i+1)]),
+HV:months.map(o=>[ymd(o.y,o.m,16),ymd(o.y,o.m+1,0)]),
+SD:months.slice(0,5).map(o=>[ymd(o.y,o.m,1),ymd(o.y,o.m,15)])};
+R.forEach(r=>{if(typeof r.s==="string")r.s=gen[r.s]});
+
+const V={all:{a:"2027-02-01",b:"2028-08-01",min:1.45},set:{a:"2027-01-25",b:"2027-07-12",min:4.8}};
+let view="all",hi=null;
+const grid=document.getElementById("grid"),chart=document.getElementById("chart");
+const dots=o=>o.length?'<span class="dots">'+o.map(k=>`<i style="background:${C[k].c}" title="${esc(C[k].n)}"></i>`).join("")+"</span>":"";
+function draw(){
+const v=V[view],a=dt(v.a),b=dt(v.b),days=(b-a)/DAY;
+const lw=parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--lw"))||230;
+const ppd=Math.max(v.min,(chart.clientWidth-lw-2)/days),W=Math.round(days*ppd);
+const x=s=>Math.round((dt(s)-a)/DAY*ppd);
+const clip=(s,e)=>[Math.max(x(s),0),Math.min(x(e)+ppd,W)];
+let h="";
+// month header
+let mo="";for(let t=new Date(a);t<b;t=new Date(Date.UTC(t.getUTCFullYear(),t.getUTCMonth()+1,1))){const s=t.toISOString().slice(0,10);const L=Math.max(x(s),0);const n=new Date(Date.UTC(t.getUTCFullYear(),t.getUTCMonth()+1,1));const R2=Math.min(x(n.toISOString().slice(0,10)),W);const yr=(t.getUTCMonth()===0||L===0)?`<b>${t.getUTCFullYear()}</b>`:"<b>&nbsp;</b>";mo+=`<div class="mo" style="left:${L}px;width:${R2-L}px">${yr}${MN[t.getUTCMonth()]}</div>`}
+h+=`<div class="r hd"><div class="lab">Tap i for details</div><div class="trk" style="width:${W}px">${mo}</div></div>`;
+for(const r of R){
+if(r.ph){h+=`<div class="r ph"><div class="lab">${esc(r.ph)}</div><div class="trk" style="width:${W}px"></div></div>`;continue}
+const c=C[r.c],dim=hi&&r.c!==hi&&!r.o.includes(hi)?" dim":"",idx=R.indexOf(r);
+let bars="";
+if(r.ms){const p=x(r.ms);if(p>=0&&p<=W)bars=`<div class="ms" style="left:${p}px" data-i="${idx}" title="${esc(r.l)}"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M10 1 19 10 10 19 1 10Z" fill="${c.c}" stroke="var(--panel)" stroke-width="1.5"/></svg></div><div class="msd" style="left:${p+13}px">${fmt(r.ms).replace(/ 20\d\d$/,"")}</div>`}
+else for(const s of r.s){const[L,Rr]=clip(s[0],s[1]);if(Rr<=L)continue;const w=Rr-L;const t=s[2]&&w>=Math.max(14,s[2].length*6.2)?esc(s[2]):"";bars+=`<div class="bar${r.st==="pend"?" p":""}" style="left:${L}px;width:${Math.max(w,3)}px;background:${c.c};color:${c.k}" data-i="${idx}" title="${esc(r.l)}">${t}</div>`}
+h+=`<div class="r${dim}"><div class="lab"><span class="t">${esc(r.l)}${dots(r.o)}</span><button class="ib" data-i="${idx}" aria-label="Details: ${esc(r.l)}">i</button></div><div class="trk" style="width:${W}px">${bars}</div></div>`}
+// overlay
+let ov="";
+for(const k of CTX){const[L,Rr]=clip(k.a,k.b);if(Rr<=L)continue;const bg=k.k==="ram"?"repeating-linear-gradient(135deg,rgb(201 162 39/.22) 0 5px,transparent 5px 10px)":"rgb(136 146 168/.22)";ov+=`<div style="left:${L}px;width:${Rr-L}px;background:${bg}"></div><span class="ctx" style="left:${L+3}px;top:${k.k==='ram'?42:64}px">${k.t}${k.k==="ram"?" (expected)":""}</span>`}
+for(const m of MK){const p=x(m.d);if(p<0||p>W)continue;ov+=`<div style="left:${p}px;width:0;border-left:1.5px dashed #c9a227"></div><span class="ctx" style="left:${p+3}px;top:${m.d.endsWith('16')?42:53}px">${m.t}</span>`}
+// month lines
+for(let t=new Date(a);t<b;t=new Date(Date.UTC(t.getUTCFullYear(),t.getUTCMonth()+1,1))){const p=x(t.toISOString().slice(0,10));if(p>0)ov+=`<div style="left:${p}px;width:0;border-left:1px solid var(--line)"></div>`}
+h+=`<div class="ov" style="left:${lw}px;width:${W}px">${ov}</div>`;
+grid.innerHTML=h;grid.style.width=(lw+W)+"px";
+}
+function legend(){document.getElementById("legend").innerHTML=Object.entries(C).map(([k,c])=>`<span class="chip" role="button" tabindex="0" aria-pressed="${hi===k}" data-k="${k}"><i style="background:${c.c}"></i>${esc(c.n)}<button class="ib" data-c="${k}" aria-label="About ${esc(c.n)}">i</button></span>`).join("")}
+document.getElementById("gloss").innerHTML=G.map(([t,d])=>`<dt>${esc(t)}</dt><dd>${esc(d)}</dd>`).join("");
+const dlg=document.getElementById("dlg"),pan=document.getElementById("pan");
+function when(r){if(r.ms)return fmt(r.ms);const s=r.s;if(s.length>4)return fmt(s[0][0])+" – "+fmt(s[s.length-1][1])+", "+(r.s===gen.SD?"first half of each month":"in monthly blocks");return s.map(q=>fmt(q[0])+" – "+fmt(q[1])+(q[2]&&isNaN(q[2])?" ("+q[2]+")":"")).join("; ")}
+function chipC(k){return `<span><i style="background:${C[k].c}"></i>${esc(C[k].n)}</span>`}
+function open(html,col){pan.style.setProperty("--c",col);pan.innerHTML=`<button class="x" id="xb" aria-label="Close">×</button>`+html;dlg.classList.add("on");document.getElementById("xb").focus()}
+function openRow(i){const r=R[i],c=C[r.c];
+open(`<h3 id="dT">${esc(r.l)}</h3><div class="meta">${esc(when(r))}</div><span class="st">${ST[r.st]}</span>
+<h4>What happens</h4><p>${esc(r.w)}</p>
+<h4>Who</h4><div class="who">${chipC(r.c)}${r.o.map(chipC).join("")}</div>
+${r.y?`<h4>Why at this time</h4><p>${esc(r.y)}</p>`:""}
+${r.n?`<h4>Notes</h4><p>${esc(r.n)}</p>`:""}
+${r.src?`<h4>Source</h4><p>${esc(r.src)}</p>`:""}`,c.c)}
+function openC(k){const c=C[k];open(`<h3 id="dT">${esc(c.n)}</h3><p>${esc(c.d)}</p><h4>Rows for this cadre</h4><p>${R.filter(r=>!r.ph&&(r.c===k||r.o.includes(k))).map(r=>esc(r.l)).join("; ")}</p>`,c.c)}
+const close=()=>dlg.classList.remove("on");
+dlg.addEventListener("click",e=>{if(e.target===dlg||e.target.id==="xb")close()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
+grid.addEventListener("click",e=>{const t=e.target.closest("[data-i]");if(t)openRow(+t.dataset.i)});
+const lg=document.getElementById("legend");
+lg.addEventListener("click",e=>{const b=e.target.closest(".ib");if(b){e.stopPropagation();openC(b.dataset.c);return}const ch=e.target.closest(".chip");if(ch){hi=hi===ch.dataset.k?null:ch.dataset.k;legend();draw()}});
+lg.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("chip")){e.preventDefault();e.target.click()}});
+const vA=document.getElementById("vAll"),vS=document.getElementById("vSet");
+const setV=k=>{view=k;vA.setAttribute("aria-pressed",k==="all");vS.setAttribute("aria-pressed",k==="set");chart.scrollLeft=0;draw()};
+vA.onclick=()=>setV("all");vS.onclick=()=>setV("set");
+legend();draw();
+const ro=new ResizeObserver(()=>draw());ro.observe(chart);
+}
+</script>
+</body>
+</html>
