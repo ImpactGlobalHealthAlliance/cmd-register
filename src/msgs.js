@@ -9,7 +9,8 @@
      or the referral is closed. An emergency gets no reminder, because a text must never stand in for getting the person to care;
      a review or refill reminder 2 days before the review date the clinic entered (clinic);
      a notice that a nurse will come to re-check a raised reading within 7 days (Promoter);
-     "your medicine is back in stock" when the clinic has it again and the person has not yet been told (Promoter).
+     "your medicine is back in stock" when the clinic has it again and the person has not yet been told (Promoter);
+     build 0.57: a reminder of the screening session at the person's Neighbor Group meeting, from the day before until the day itself (Trainer; meet.js).
    Rules: only people with a number who agreed to messages and are still in contact; at most two messages a person in 7 days; none between
    8 pm and 7 am; the wording the person chose (health or general); every message, call or skip kept on the person's record as p.ml.
    Settings (Administrator): CFG.msg = {on, rep, ab, abFrom}. rep: check-ins ask "Reply 1 if you went, 2 if not yet", and the sender records
@@ -20,7 +21,10 @@ const MSG0={on:false,rep:false,ab:false,abFrom:null};
 const msgCfg=()=>CFG.msg||(CFG.msg=Object.assign({},MSG0));
 const msgOn=()=>!!msgCfg().on&&CFG.phone!==false;
 const MSGROLE=["lnt","prom","clinic"];
-const MSGK={rr:"Referral reminder",rc:"Referral check-in",rv:"Review or refill reminder",rk:"Re-check notice",st:"Medicine back in stock"};
+const MSGK={rr:"Referral reminder",rc:"Referral check-in",rv:"Review or refill reminder",rk:"Re-check notice",st:"Medicine back in stock",sc:"Screening reminder"};
+/* one key for each message on the list. Build 0.57: the person is part of the key. Before, two people with a review, a re-check or the same
+   session on the same day shared a key, and Open, Text or Skip could act on the first of them. */
+const msgKey=it=>it.k+"|"+it.p.id+"|"+(it.r?it.r.id:String(it.x||""));
 /* the half a household falls in for the comparison: fixed by its id, so it never changes */
 const msgArm=h=>{let x=0;for(const c of String(h.id))x=(x*31+c.charCodeAt(0))>>>0;return x%2?"m":"c";};
 const msgGets=p=>{const h=IX.hh[p.hh];return msgOn()&&msgOk(p)&&(!msgCfg().ab||msgArm(h)==="m");};
@@ -39,7 +43,8 @@ function msgDue(){const w=me(),role=w.role,ids=new Set(lnsOf(w)),out=[];if(!msgO
     if(role==="clinic"&&p.review&&p.review>=TODAY&&diff(p.review,TODAY)<=2&&!msgSent(p,"rv",p.review))out.push({p,k:"rv",x:p.review,ln,why:"Review at the clinic on "+fmtD(p.review)});
     if(role==="prom"){const due=soonDue(p);if(due&&due>=TODAY&&!openRef(p).length&&!msgSent(p,"rk",due))out.push({p,k:"rk",x:due,ln,why:"Raised reading on "+fmtD(lastBP(p).d)+": re-check due by "+fmtD(due)});
       for(const v of S.v)if(v.p===p.id&&v.stk&&!stkClosed(v)){const f=stkLast(v);if(f&&f.st==="in"&&!f.told&&!msgSent(p,"st",v.id))out.push({p,k:"st",x:v.id,meds:(v.stk.meds||[]).join(", "),ln,why:"Medicine reported out of stock on "+fmtD(v.d)+" is now in stock"});}}}
-  const o={rc:0,rr:1,st:2,rk:3,rv:4};return out.sort((a,b)=>o[a.k]-o[b.k]||(a.r&&b.r?a.r.urg-b.r.urg:0));}
+  if(role==="lnt"&&typeof ssMsgs==="function")for(const it of ssMsgs(w))out.push(it);   // build 0.57: reminders for a screening session at a Neighbor Group meeting
+  const o={rc:0,rr:1,st:2,rk:3,rv:4,sc:5};return out.sort((a,b)=>o[a.k]-o[b.k]||(a.r&&b.r?a.r.urg-b.r.urg:0));}
 /* the wording: m.hl "g" keeps it general */
 function msgText(it){const p=it.p,m=msgState(p),g=m&&m.hl==="g",rep=msgCfg().rep,hi="Hello "+msgFirst(p.name)+", this is "+msgWhoAmI()+". ",u=it.r&&it.r.urg,ln=it.ln;
   const T={rr:g?"Please remember the clinic visit you agreed with "+ln+". If something is stopping you, please call me.":ln+", your Leader Neighbor, asked you to go to the Salvation Army clinic about your health. The clinic is expecting you. Please go "+(u===2?"in the next few days":"this week")+". If something is stopping you, please call me.",
@@ -47,13 +52,17 @@ function msgText(it){const p=it.p,m=msgState(p),g=m&&m.hl==="g",rep=msgCfg().rep
       (u===1?(g?"We hope you were able to make the visit "+ln+" asked you to make. If not, please go today.":"We hope you reached the clinic. If not, please go to the Salvation Army clinic today."):(g?"Please remember the visit you agreed with "+ln+", and call me if something is stopping you.":"The Salvation Army clinic is still expecting you. Please go as soon as you can, and call me if something is stopping you.")),
     rv:g?"Please remember your visit to the clinic on "+fmtD(it.x)+".":"Your next check at the Salvation Army clinic is on "+fmtD(it.x)+". Please bring your medicines and your clinic card.",
     rk:g?"A nurse from the project will visit you by "+fmtD(it.x)+". Please call me to arrange a time.":"Your blood pressure was higher than normal. A nurse from the project will come to check it again by "+fmtD(it.x)+". Please be at home if you can, or call me to arrange a time.",
-    st:g?"What you were waiting for is now ready at the clinic. Please collect it soon.":(it.meds||"Your medicine")+" is now in stock at the Salvation Army clinic. Please collect it soon."};
+    st:g?"What you were waiting for is now ready at the clinic. Please collect it soon.":(it.meds||"Your medicine")+" is now in stock at the Salvation Army clinic. Please collect it soon.",
+    sc:it.ss?(()=>{const s=it.ss,when=(s.d===TODAY?"today":"tomorrow, "+dayName(s.d))+(tm(s.t)?" at "+tm(s.t):""),at=it.place?", at "+it.place:"";
+      return g?"The neighbour group of "+ln+" meets "+when+at+". A nurse will be there. Please come.":"A nurse will be at the neighbour group meeting of "+ln+" "+when+at+". She will do a free finger test for blood sugar for every adult aged 35 or older. It takes a few minutes. Eat as normal. Please come.";})():""};
   return hi+T[it.k];}
-function msgScript(it){const ln=it.ln;return {rr:["Greet the person and say who you are.","Say that "+ln+" referred them to the clinic on "+fmtD(it.r.d)+", and that the clinic is expecting them.","Ask whether anything is stopping them: cost, transport, time, fear. Help them find a way, and agree on a day."],
-  rc:["Greet the person and say who you are.","Ask whether they went to the clinic after "+ln+" referred them on "+fmtD(it.r.d)+".","If not yet: ask what is stopping them and agree on a day. "+(it.r.urg===1?"This was an emergency referral: if there is any warning sign, they must go today.":"")],
-  rv:["Greet the person and say who you are.","Remind them of the clinic review on "+fmtD(it.x)+", and to bring their medicines and card."],
-  rk:["Greet the person and say who you are.","Say that the last reading was higher than normal, and that a nurse will come to check it again by "+fmtD(it.x)+".","Agree on a day and time."],
-  st:["Greet the person and say who you are.","Say that "+(it.meds||"the medicine")+" is now in stock at the clinic, and ask them to collect it soon."]}[it.k];}
+/* build 0.57: each script is made only when asked for. Before, all were made at once, and Call failed for a review, a re-check or a stock message, which have no referral. */
+function msgScript(it){const ln=it.ln,f={rr:()=>["Greet the person and say who you are.","Say that "+ln+" referred them to the clinic on "+fmtD(it.r.d)+", and that the clinic is expecting them.","Ask whether anything is stopping them: cost, transport, time, fear. Help them find a way, and agree on a day."],
+  rc:()=>["Greet the person and say who you are.","Ask whether they went to the clinic after "+ln+" referred them on "+fmtD(it.r.d)+".","If not yet: ask what is stopping them and agree on a day. "+(it.r.urg===1?"This was an emergency referral: if there is any warning sign, they must go today.":"")],
+  rv:()=>["Greet the person and say who you are.","Remind them of the clinic review on "+fmtD(it.x)+", and to bring their medicines and card."],
+  rk:()=>["Greet the person and say who you are.","Say that the last reading was higher than normal, and that a nurse will come to check it again by "+fmtD(it.x)+".","Agree on a day and time."],
+  st:()=>["Greet the person and say who you are.","Say that "+(it.meds||"the medicine")+" is now in stock at the clinic, and ask them to collect it soon."],
+  sc:()=>it.ss?["Greet the person and say who you are.","Say that a nurse will be at the neighbour group meeting of "+ln+" "+(it.ss.d===TODAY?"today":"tomorrow")+(tm(it.ss.t)?" at "+tm(it.ss.t):"")+(it.place?", at "+it.place:"")+".","Say that she will do a free finger test for blood sugar, that it takes a few minutes, and that the person should eat as normal.","Ask whether they will come."]:[]};return f[it.k]?f[it.k]():[];}
 function msgLog(p,it,how,res){p.ml=(p.ml||[]).concat([Object.assign({d:TODAY,t:Date.now(),k:it.k,by:UI.who,how},it.r?{r:it.r.id}:it.x?{r:String(it.x)}:{},res?{res}:{})]);}
 /* the Messages tab */
 function vMsgs(){const L=msgDue(),q=msgQuiet(),F=UI.mx||(UI.mx={});let o="<h1>Messages to send</h1>";
@@ -61,7 +70,7 @@ function vMsgs(){const L=msgDue(),q=msgQuiet(),F=UI.mx||(UI.mx={});let o="<h1>Me
   o+="<p class='muted'>Texts and calls to people who agreed to receive messages. Text opens your messages app with everything filled in: read it, then Send. Call shows what to say. Nothing is sent by the Register itself.</p>";
   if(q)o+='<div class="note warn">It is between 8 pm and 7 am. Send these after 7 in the morning.</div>';
   if(!L.length)o+='<div class="card"><p>Nothing to send today.</p></div>';
-  for(const it of L){const p=it.p,h=IX.hh[p.hh],key=it.k+(it.r?it.r.id:String(it.x||"")),open=F.key===key,wk=msgWeek(p).length,lim=wk>=2,pref=p.ph&&p.ph.pref;
+  for(const it of L){const p=it.p,h=IX.hh[p.hh],key=msgKey(it),open=F.key===key,wk=msgWeek(p).length,lim=wk>=2,pref=p.ph&&p.ph.pref;
     o+='<div class="card"><div class="row"><div class="grow"><h3 style="margin:0">'+esc(MSGK[it.k])+"</h3><h2 style='margin:4px 0'>"+esc(p.name)+' <span class="muted small">'+esc(h.no)+"</span></h2><p class='small'>"+esc(it.why)+". Leader Neighbor: "+esc(it.ln)+".</p><p class='small muted'>"+esc(phTxt(p))+(msgState(p).hl==="g"?" · general wording":"")+"</p></div>"+
       (open?"":'<button class="pri" data-mx="open" data-v="'+esc(key)+'">Open</button>')+"</div>";
     if(lim)o+='<div class="note">Two messages have already gone to this person in the last 7 days. Wait until '+fmtD(addD(msgWeek(p).map(e=>e.d).sort()[0],7))+".</div>";
@@ -74,7 +83,7 @@ function vMsgs(){const L=msgDue(),q=msgQuiet(),F=UI.mx||(UI.mx={});let o="<h1>Me
     o+="</div>";}
   if(MSGROLE.includes(me().role))o+=vIntro();
   return o;}
-document.addEventListener("click",e=>{const el=e.target.closest("[data-mx]");if(!el)return;const d=el.dataset,F=UI.mx||(UI.mx={}),it=msgDue().find(x=>x.k+(x.r?x.r.id:String(x.x||""))===F.key);
+document.addEventListener("click",e=>{const el=e.target.closest("[data-mx]");if(!el)return;const d=el.dataset,F=UI.mx||(UI.mx={}),it=msgDue().find(x=>msgKey(x)===F.key);
   if(d.mx==="open"){UI.mx={key:d.v};UI.keep=true;return render();}
   if(!it)return;
   if(d.mx==="how"){F.how=d.v;F.sent=F.dialled=false;UI.keep=true;return render();}

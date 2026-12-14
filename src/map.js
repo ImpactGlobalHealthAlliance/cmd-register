@@ -85,6 +85,7 @@ function mapDraw(cv,M,items,sel){mapPrep(M);const st=MV[cv.id],dpr=window.device
     for(const i of L){const p=M.b[i];if(small){c.rect(X(p[0])-1,Y(p[1])-1,2,2);continue;}let x=p[0],y=p[1];const sx=X(x),sy=Y(y);c.moveTo(sx,sy);for(let j=2;j<p.length;j+=2){x+=p[j];y+=p[j+1];c.lineTo(X(x),Y(y));}c.lineTo(sx,sy);}}   // back to the first corner; closePath() is very slow on a long path
   c.fill();if(!small)c.stroke();
   // landmarks and street names, when the map is zoomed in enough to read them. A name is left out where it would cover another.
+  const mph=[],mpd=[];   // build 0.57: meeting places (meet.js): those that can be touched, and the diamonds, drawn last so that a house does not cover them
   {const FT="system-ui,sans-serif",boxes=[],free=(x,y,w,h)=>{for(const b of boxes)if(x<b[0]+b[2]&&x+w>b[0]&&y<b[1]+b[3]&&y+h>b[1])return false;boxes.push([x,y,w,h]);return true;};
    c.textBaseline="middle";
    // landmarks added by the workers: an orange ring at every zoom, the name once the map is zoomed in a little
@@ -92,6 +93,9 @@ function mapDraw(cv,M,items,sel){mapPrep(M);const st=MV[cv.id],dpr=window.device
      c.beginPath();c.arc(x,y,8,0,6.3);c.fillStyle="#fff";c.fill();c.lineWidth=2.2;c.strokeStyle="#c2570a";c.stroke();
      c.fillStyle="#7a3606";c.textAlign="center";c.font="700 "+(mk.length>1?8:10)+"px "+FT;c.fillText(mk,x,y+.5);
      if(k>=.45){c.font="600 11px "+FT;const tw=c.measureText(q[1]).width;if(free(x-9,y-9,tw+24,18)){c.textAlign="left";c.lineWidth=3;c.strokeStyle="rgba(255,255,255,.9)";c.strokeText(q[1],x+11,y);c.fillStyle="#7a3606";c.fillText(q[1],x+11,y);}}}
+   // meeting places of the Neighbor Groups and Care Groups (build 0.57): a diamond at every zoom
+   if(typeof mpPts==="function"){const Q=mpPts(M),few=Q.length<=10;for(const q of Q){const x=X(q[2]),y=Y(q[3]);if(x<-12||x>W+12||y<-12||y>H+12)continue;mpd.push([x,y,q[0]]);if(st.mp&&q[4]!=="new")mph.push([x,y,"mp:"+q[4]]);
+     if(q[0]==="new"||k>=2.5||(few&&k>=.45)){c.textBaseline="middle";c.font="600 11px "+FT;const tw=c.measureText(q[1]).width;if(free(x-11,y-11,tw+28,22)){const col=q[0]==="cg"?"#45206a":"#084550";c.textAlign="left";c.lineWidth=3;c.strokeStyle="rgba(255,255,255,.9)";c.strokeText(q[1],x+13,y);c.fillStyle=col;c.fillText(q[1],x+13,y);}}}}
    if(k>=.7)for(const q of M._ps){if(PPRI[q[0]]>=4&&k<1.2)continue;const x=X(q[2]),y=Y(q[3]);if(x<-10||x>W+10||y<-10||y>H+10)continue;
      const lab=q[1]||PLAB[q[0]];c.font="600 11px "+FT;const tw=c.measureText(lab).width;if(!free(x-9,y-9,tw+24,18))continue;
      c.beginPath();c.arc(x,y,7.5,0,6.3);c.fillStyle="#fff";c.fill();c.lineWidth=1.4;c.strokeStyle="#4a3f7a";c.stroke();
@@ -120,7 +124,8 @@ function mapDraw(cv,M,items,sel){mapPrep(M);const st=MV[cv.id],dpr=window.device
     c.lineWidth=it.id===sel?3.5:1.6;c.strokeStyle=it.id===sel?"#000":"#1d2a27";c.stroke();
     if(it.x){c.beginPath();c.moveTo(x-s/2,y-s/2);c.lineTo(x+s/2,y+s/2);c.moveTo(x+s/2,y-s/2);c.lineTo(x-s/2,y+s/2);c.lineWidth=1.6;c.strokeStyle="#1d2a27";c.stroke();}   // judged not in the project
     hit.push([x,y,it.id]);});
-  cv._hit=hit;if(st.ov&&PLAN.o)ngDraw(c,X,Y,k,M,st.ov,W,H,true);
+  cv._hit=hit.concat(mph);if(st.ov&&PLAN.o)ngDraw(c,X,Y,k,M,st.ov,W,H,true);
+  {const r=Math.max(4,Math.min(10,k*9));for(const m of mpd)mpMark(c,m[0],m[1],m[2],r);}   // small when the whole area is shown, so that 48 groups do not hide the houses
   c.font="11px system-ui,sans-serif";const tw=c.measureText(MAPOSM).width;c.fillStyle="rgba(255,255,255,.85)";c.fillRect(W-tw-12,H-20,tw+12,20);c.fillStyle="#333";c.fillText(MAPOSM,W-tw-6,H-6);}
 function mapFit(id,M,items,W,H){mapPrep(M);let x0=0,x1=M._w,y0=0,y1=M._h;
   const P=(items||[]).map(it=>[(it.lon-M.bbox[1])*1e5,(it.lat-M.bbox[0])*1e5]);
@@ -168,13 +173,15 @@ function vCMap(){const r=me().role,full=mapFull(r),field=mapField(r);let o="<h1>
   else o+="<p class='muted'>"+items.length+" household"+(items.length===1?"":"s")+" with a location."+(noLoc?" "+noLoc+" recorded without a location, so not on the map.":"")+(outside?" "+outside+" lie outside the map area and are drawn on a blank background.":"")+(full?" The colours for hypertension and diabetes are shown only to the Administrator, the Promoters and the clinic staff.":"")+"</p>";
   if(UI.bd&&!bdCan())UI.bd=null;const bed=!!(UI.bd&&UI.bd.on);
   if(bed)o+=bdCard();
-  o+=mapBox("cmap")+mapLegend(full)+bdLegend()+ngLegend()+(field&&ngOverlay()?'<p class="small muted">The outline shows '+(r==="ln"?"your Neighbor Group":UI.area==="all"?"the Neighbor Groups in your Care Group area":"this Leader Neighbor's Neighbor Group")+".</p>":"")+'<div id="mapinfo"></div>';
+  o+=mapBox("cmap")+mapLegend(full)+(bed?"":mpLegend())+bdLegend()+ngLegend()+(field&&ngOverlay()?'<p class="small muted">The outline shows '+(r==="ln"?"your Neighbor Group":UI.area==="all"?"the Neighbor Groups in your Care Group area":"this Leader Neighbor's Neighbor Group")+".</p>":"")+'<div id="mapinfo"></div>';
+  if(!bed)o+=mpCard();
   o+=lmCard();
   if(bdCan()&&!bed)o+=bdCard();
   if(r==="admin")o+=mapAreaCard();
   const key=UI.who+"|"+UI.area,foc=UI.mapFocus;UI.mapFocus=null;if(MV.cmap&&MV.cmap.key!==key)delete MV.cmap;
-  setTimeout(()=>{mapMount("cmap",M,items,bed?bdPick:mapPick);const st=MV.cmap;if(!st)return;st.key=key;st.ov=ngOverlay();st.bd=bed;st.bdMiss=UI.bdShow&&bdCan()&&!bed?bdMissing(M).miss:null;if(bed)st.sel=null;
-    const it=foc&&items.find(i=>i.id===foc);if(it){mapPrep(M);st.cx=(it.lon-M.bbox[1])*1e5*M._kx;st.cy=(it.lat-M.bbox[0])*1e5;st.k=Math.max(st.k,2.2);st.sel=foc;const cv=document.getElementById("cmap");mapDraw(cv,M,items,foc);mapPick(foc);}},0);return o;}
+  setTimeout(()=>{mapMount("cmap",M,items,bed?bdPick:mapPick);const st=MV.cmap;if(!st)return;st.key=key;st.ov=ngOverlay();st.bd=bed;st.mp=!bed;st.bdMiss=UI.bdShow&&bdCan()&&!bed?bdMissing(M).miss:null;if(bed)st.sel=null;
+    const it=foc&&items.find(i=>i.id===foc);if(it){mapPrep(M);st.cx=(it.lon-M.bbox[1])*1e5*M._kx;st.cy=(it.lat-M.bbox[0])*1e5;st.k=Math.max(st.k,2.2);st.sel=foc;const cv=document.getElementById("cmap");mapDraw(cv,M,items,foc);mapPick(foc);}
+    if(UI.mpFocus)mpFocus(M,st,items);},0);return o;}
 /* household page: where the house is, from the census */
 function hhWhere(h){const c=h.cen,g=c&&c.gps;if(!c)return"";
   if(!g)return '<div class="card"><h3>Where this house is</h3><p class="small">'+(c.lm?esc(c.lm)+". ":"")+"No location was recorded for this house at the census.</p></div>";
@@ -186,7 +193,7 @@ function hhWhere(h){const c=h.cen,g=c&&c.gps;if(!c)return"";
   o+='<div class="row">'+(TABS[me().role].some(t=>t[0]==="cmap")?'<button data-act="showmap" data-id="'+h.id+'">Show among the other households</button>':"")+'<a class="btnlink" href="'+mapsUrl(g)+'" target="_blank" rel="noopener">Open in a maps app</a></div>'+
     "<p class='small muted'>Latitude "+g.lat+", longitude "+g.lon+", recorded at the census"+(c.d?" on "+fmtD(c.d):"")+" and accurate to about "+Math.round(g.acc)+" m. The maps app needs an internet connection.</p></div>";
   return o;}
-function mapPick(id){const el=$("#mapinfo");if(!el)return;if(!id){el.innerHTML="";return;}const h=IX.hh[id],ps=IX.hhP[id]||[],full=mapFull(me().role);
+function mapPick(id){const el=$("#mapinfo");if(!el)return;if(!id){el.innerHTML="";return;}if(String(id).startsWith("mp:")){el.innerHTML=mpInfo(String(id).slice(3));return;}const h=IX.hh[id],ps=IX.hhP[id]||[],full=mapFull(me().role);
   if(mapField(me().role)){const g=h.cen.gps,ln=IX.w[h.ln]||{};
     el.innerHTML='<div class="card"><h2>'+esc(h.head)+' <span class="muted small">'+esc(h.no)+"</span></h2><div class='row'>"+chip(hhMonthly(h)?["Monthly","info"]:["Screening","good"])+chip(["Location accurate to about "+Math.round(g.acc)+" m",g.acc<=CZ.good?"good":g.acc<=CZ.poor?"warn":"bad"])+"</div><p>"+(h.cen.lm?esc(h.cen.lm)+".":"No description was written at the census.")+"</p><p class='small muted'>"+(me().role==="lnt"?"Leader Neighbor: "+esc(ln.name||"")+". ":"")+(h.last?"Last visit "+fmtD(h.last)+".":"Not yet visited.")+'</p><div class="row"><button class="pri" data-hh="'+h.id+'">Open the household</button><a class="btnlink" href="'+mapsUrl(g)+'" target="_blank" rel="noopener">Open in a maps app</a></div></div>';return;}
   el.innerHTML='<div class="card"><h2>'+esc(h.head)+' <span class="muted small">'+esc(h.no)+"</span></h2><div class='row'>"+chip(CST[h.cen.st])+(h.cen.st==="cb"&&h.cen.why?chip([CZCB[h.cen.why],"warn"]):"")+chip(["Location accurate to about "+Math.round(h.cen.gps.acc)+" m",h.cen.gps.acc<=CZ.good?"good":h.cen.gps.acc<=CZ.poor?"warn":"bad"])+"</div><p class='small'>"+(h.cen.lm?esc(h.cen.lm)+". ":"")+fmtD(h.cen.d)+", "+esc((IX.w[h.cen.by]||{}).name||"")+"."+(h.cen.st==="done"&&!(me().role==="sup"&&(IX.w[h.ln]||{}).role!=="enum")?" "+ps.length+" adult"+(ps.length===1?"":"s")+" listed.":"")+(me().role==="sup"&&(IX.w[h.ln]||{}).role!=="enum"?" Given to a Leader Neighbor.":"")+"</p>"+

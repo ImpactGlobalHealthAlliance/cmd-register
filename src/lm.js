@@ -18,7 +18,7 @@ function lmSees(l){const w=me();if(!w||w.role==="tr")return false;if(l.by===w.id
   if(l.role==="admin"||l.role==="sup")return true;return lmAbove(w).includes(l.by)||lmBelow(w).includes(l.by);}
 function lmCanRemove(l){const w=me();return !!w&&(l.by===w.id||w.role==="admin"||lmBelow(w).includes(l.by));}
 const lmCanAdd=()=>{const w=me();return !!w&&["admin","sup","enum","prom","lnt","ln"].includes(w.role);};
-const lmList=()=>(S.lm||[]).filter(l=>!l.gone&&l.gps&&lmSees(l));
+const lmList=()=>(S.lm||[]).filter(l=>!l.gone&&l.gps&&!l.mp&&lmSees(l));   // build 0.57: a meeting place (mp) has its own list and its own mark
 function lmPts(M){return lmList().map(l=>[l.ty,l.name,Math.round((l.gps.lon-M.bbox[1])*1e5),Math.round((l.gps.lat-M.bbox[0])*1e5),l.id]);}
 /* is this place inside the area the worker is responsible for? Returns "" or the reason why not. */
 function lmArea(g){const w=me(),r=w.role;if(!["prom","lnt","ln"].includes(r))return "";
@@ -51,8 +51,8 @@ function lmStart(){UI.lm={gps:null,busy:false,msg:"",name:"",ty:null,need:""};if
 /* example mode: a few landmarks, so that the map shows how they look */
 function exLm(){if(S.lm.length)return;const at=(ids,dx,dy)=>{const hs=S.hh.filter(h=>ids.includes(h.ln)&&h.cen&&h.cen.gps);if(!hs.length)return null;return {lat:+(hs.reduce((t,h)=>t+h.cen.gps.lat,0)/hs.length+dy).toFixed(6),lon:+(hs.reduce((t,h)=>t+h.cen.gps.lon,0)/hs.length+dx).toFixed(6),acc:6,t:0};};
   const W=id=>IX.w[id]||S.w.find(w=>w.id===id),lns=t=>S.w.filter(w=>w.role==="ln"&&w.lnt===t).map(w=>w.id);
-  [["t1",lns("t1"),0,0,"Care Group 1 meeting site (example)",13],["l1",["l1"],.0003,.0002,"Borehole by the lane (example)",12],["adm",lns("t2"),0,0,"Salvation Army clinic (example)",4],["adm",lns("t3"),.0003,-.0002,"Primary school (example)",3]]
-    .forEach((x,i)=>{const w=W(x[0]),g=w&&at(x[1],x[2],x[3]);if(g)S.lm.push({id:"lm_e"+i,by:w.id,byName:w.role==="admin"?"Administrator":w.name,role:w.role,name:x[4],ty:x[5],gps:g,d:TODAY});});}
+  [null,["l1",["l1"],.0003,.0002,"Borehole by the lane (example)",12],["adm",lns("t2"),0,0,"Salvation Army clinic (example)",4],["adm",lns("t3"),.0003,-.0002,"Primary school (example)",3]]
+    .forEach((x,i)=>{if(!x)return;const w=W(x[0]),g=w&&at(x[1],x[2],x[3]);if(g)S.lm.push({id:"lm_e"+i,by:w.id,byName:w.role==="admin"?"Administrator":w.name,role:w.role,name:x[4],ty:x[5],gps:g,d:TODAY});});}
 if(typeof document!=="undefined"){
   document.addEventListener("input",e=>{const F=UI.lm;if(!F)return;if(e.target.id==="lm_name")F.name=e.target.value;if(e.target.id==="lm_ty")F.ty=e.target.value===""?null:+e.target.value;});
   document.addEventListener("click",e=>{const b=e.target.closest("[data-lm]");if(!b)return;const A=b.dataset.lm,F=UI.lm;
