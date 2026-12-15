@@ -379,10 +379,16 @@ end $$;
 
 -- Keep-alive: a small read that a scheduled job calls every few days, so that a Free Plan
 -- project is not paused for inactivity. Returns no data.
+-- The ping both reads a table and writes one row, since Supabase flagged the project as inactive
+-- while the job only read every 3 days (Dec 2026). The job now runs daily.
+create table if not exists public.cmd_keepalive (id int primary key default 1 check (id = 1), pinged_at timestamptz not null default now());
+alter table public.cmd_keepalive enable row level security;
 create or replace function public.cmd_ping()
 returns jsonb language plpgsql security definer set search_path = public, extensions as $$
 begin
   perform count(*) from public.cmd_workers;
+  insert into public.cmd_keepalive (id, pinged_at) values (1, now())
+    on conflict (id) do update set pinged_at = excluded.pinged_at;
   return jsonb_build_object('ok', true, 'at', now());
 end $$;
 

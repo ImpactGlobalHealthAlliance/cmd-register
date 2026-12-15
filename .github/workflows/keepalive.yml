@@ -1,10 +1,10 @@
 # Keeps the Supabase database of this app from being paused for inactivity (Free Plan projects
-# are paused after about 7 days without database activity). Every 3 days it makes one small read.
+# are paused after about 7 days without database activity). Every day it makes one small read and one small write.
 # Run it by hand from the Actions tab with "Run workflow".
 name: Keep the database awake
 on:
   schedule:
-    - cron: "41 4 */3 * *"
+    - cron: "41 4 * * *"
   workflow_dispatch:
 permissions:
   contents: read
