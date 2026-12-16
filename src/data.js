@@ -72,7 +72,7 @@ const LESSONS=[
 /* ---------- the Care Group flipcharts (build 0.36) ----------
    One page per lesson on the flipchart site. The Register links to them; it does not hold them.
    The lesson for the month is the programme month (1 to 12, then round again), unless the Trainer has chosen another for her Care Group this month. */
-let FLIPBASE="https://tdavismph.github.io/cbio-cmd-flipcharts/";
+let FLIPBASE="../cbio-cmd-flipcharts/";   // build 0.63: relative, so each copy of the Register (tdavismph.github.io or impactglobalhealthalliance.github.io) opens the flipcharts on its own site
 const FLIPS=["lesson-01-two-quiet-conditions","lesson-02-high-blood-pressure","lesson-03-diabetes","lesson-04-know-your-numbers","lesson-05-less-salt","lesson-06-less-sugar","lesson-07-healthy-plate","lesson-08-move-more","lesson-09-alcohol-tobacco-stress-sleep","lesson-10-medicine-every-day","lesson-11-emergencies","lesson-12-family-support"].map(f=>f+".html");
 const FLIPINTRO=[["A","Your work as a Leader Neighbor","lesson-a-leader-neighbor-work.html"],["B","How to use the lessons and help people change","lesson-b-using-the-lessons.html"]];
 const GM=()=>S.gm.filter(g=>!g.plan&&g.kind!=="cg");
