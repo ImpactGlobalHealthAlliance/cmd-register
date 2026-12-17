@@ -190,6 +190,10 @@ function adrsInfo(p){const A=CFG.adrs,w=x=>imp()?(x/2.54).toFixed(1)+" inches":M
     "<p class='small muted'>The score was developed from surveys in Tanzania, Senegal and Guinea (Mayige, 2014) and is used in South Africa. It has not yet been checked in Ghana.</p></div></details>";}
 function raisedOnce(p){const l=lastBP(p);return !p.htn.dx&&!p.htn.ruledOut&&elev(l);}
 const soonDue=p=>{const l=lastBP(p);return raisedOnce(p)&&elevDays(p)<2&&(l.s>=CFG.bp.soon[0]||l.di>=CFG.bp.soon[1])?addD(l.d,CFG.soonDays):null;};
+/* Build 0.64: who re-checks a raised reading of a person never diagnosed (working rule of 17 Dec 2026, for clinical review in Ghana).
+   CFG.bp.soon (160/100) or more: the Promoter, straight after the census or within CFG.soonDays days of a home visit.
+   Raised but below that: the Leader Neighbor, at her next home visit (for a census reading, her first visit). */
+const promBand=p=>{const l=lastBP(p);return !!l&&(l.s>=CFG.bp.soon[0]||l.di>=CFG.bp.soon[1]);};
 const atRisk=p=>alive(p)&&!isPatient(p)&&(raisedOnce(p)||screenPos(p)||(p.age>=35&&riskHigh(p)));
 /* Build 0.48: every pregnant woman is followed each month, and for six weeks after the pregnancy ends, whatever her age and her last reading.
    High blood pressure in pregnancy can appear within weeks and is a leading cause of death of mothers. p.pregD: when the pregnancy was first recorded; p.pregEnd: when a visit first recorded that it had ended. */
